@@ -1,0 +1,7 @@
+{
+    "mission_id": "GHM-TEST-001",
+    "destination": "Clinic Alpha",
+    "cargo_type": "medical_supplies",
+    "payload_kg": 1.5,
+    "operator_approval": false
+}
