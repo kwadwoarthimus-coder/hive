@@ -1,0 +1,6 @@
+{
+    "start": "HIVE Base",
+    "destination": "Clinic Alpha",
+    "speed_kmh": 30,
+    "points_km": [[0, 0], [0.12, 0.09], [0.3, 0.12], [0.42, 0.24]]
+}
