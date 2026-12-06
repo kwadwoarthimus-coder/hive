@@ -1,4 +1,5 @@
 import csv
+import math
 
 # Example storage limits for this exercise
 MIN_TEMP = 2
@@ -18,24 +19,28 @@ def load_cargo_data():
 
 def inspect_cargo(reading):
 
-    temperature = reading["temperature"]
-    door_status = reading["door_status"]
-
     alerts = []
 
-    # Check for missing temperature
-    if not temperature:
+    # Check for missing or unreadable temperature
+    try:
+        temperature = float(reading.get("temperature"))
+    except (TypeError, ValueError):
+        temperature = math.nan
+
+    if not math.isfinite(temperature):
         alerts.append("DATA MISSING")
 
-    else:
-        temperature = float(temperature)
+    elif temperature < MIN_TEMP or temperature > MAX_TEMP:
+        alerts.append("TEMPERATURE OUTSIDE EXAMPLE RANGE")
 
-        if temperature < MIN_TEMP or temperature > MAX_TEMP:
-            alerts.append("TEMPERATURE OUTSIDE EXAMPLE RANGE")
+    # Only a clearly closed door is accepted
+    door_status = reading.get("door_status")
 
-    # Check compartment door
     if door_status == "OPEN":
         alerts.append("COMPARTMENT DOOR OPEN")
+
+    elif door_status != "CLOSED":
+        alerts.append("DOOR STATUS UNKNOWN")
 
     if not alerts:
         alerts.append("NO ALERT")
